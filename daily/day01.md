@@ -12,43 +12,6 @@ A chatbot mainly responds to messages, whereas an AI agent can plan and take act
 AI enables machines to perform tasks that normally require human intelligence.
 
 Examples:
-- Chess-playing system
-- Rule-based expert system
-
-### Machine Learning (ML)
-ML allows computers to learn patterns from data and make predictions.
-
-Examples:
-- Spam email detection
-- House price prediction
-
-### Deep Learning (DL)
-DL uses artificial neural networks to learn complex patterns.
-
-Examples:
-- Face recognition
-- Speech recognition
-
-### Generative AI (GenAI)
-Generative AI creates new content such as text, images and code.
-
-Examples:
-- ChatGPT
-
-# Day 01 – Introduction to AI
-
-## 1. What is an AI Agent?
-
-An AI agent is an intelligent system that understands information, makes decisions, and performs tasks to achieve a goal.
-
-A chatbot mainly responds to messages, whereas an AI agent can plan and take actions to complete tasks.
-
-## 2. AI, ML, DL and GenAI
-
-### Artificial Intelligence (AI)
-AI enables machines to perform tasks that normally require human intelligence.
-
-Examples:
 - Chess-playing systems
 - Rule-based expert systems
 
