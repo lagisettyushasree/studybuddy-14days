@@ -1,4 +1,4 @@
-
+from studybuddy.schemas import FlashcardSet, QuizSet
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.runnables import RunnableLambda
@@ -39,3 +39,46 @@ study_chain = (
     | llm
     | StrOutputParser()
 )
+
+# Generate five structured flashcards
+def make_flashcards(topic):
+
+    card_maker = get_llm().with_structured_output(
+        FlashcardSet
+    )
+
+    result = card_maker.invoke(
+        f"Create exactly five beginner-friendly flashcards "
+        f"about {topic}. Include clear questions and answers."
+    )
+
+    return result
+
+# Generate three structured quiz questions
+def make_quiz(topic):
+
+    quiz_maker = get_llm().with_structured_output(
+        QuizSet
+    )
+
+    result = quiz_maker.invoke(
+        f"Create exactly three beginner-friendly multiple-choice "
+        f"questions about {topic}. Each question must have "
+        f"exactly four distinct options and one correct answer. "
+        f"Set correct_index to the zero-based index of the "
+        f"correct option, from 0 to 3."
+    )
+
+    # Validate the generated result
+    if len(result.questions) != 3:
+        raise ValueError("Exactly three questions are required.")
+
+    for question in result.questions:
+
+        if len(question.options) != 4:
+            raise ValueError("Each question must have four options.")
+
+        if not 0 <= question.correct_index <= 3:
+            raise ValueError("Invalid correct answer index.")
+
+    return result
