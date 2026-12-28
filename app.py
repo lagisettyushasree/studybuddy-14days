@@ -4,7 +4,12 @@ import streamlit as st
 from langchain_core.messages import HumanMessage, AIMessage
 
 from studybuddy.chat import chat, SYSTEM_MESSAGE
-from studybuddy.chains import study_chain, make_flashcards
+from studybuddy.chains import (
+    study_chain,
+    make_flashcards,
+    summarise_chain
+)
+from studybuddy.loaders import load_all
 
 
 # --------------------------------
@@ -29,6 +34,9 @@ st.caption("Your AI-powered personal study assistant")
 # --------------------------------
 # 3. SESSION STATE
 # --------------------------------
+
+if "notes_summary" not in st.session_state:
+    st.session_state.notes_summary = None
 
 if "history" not in st.session_state:
     st.session_state.history = [SYSTEM_MESSAGE]
@@ -56,10 +64,78 @@ topic = st.sidebar.text_input(
 
 
 # --------------------------------
-# 5. EXPLAIN BUTTON
+# 5. SUMMARISE MY NOTES BUTTON
 # --------------------------------
 
-if st.sidebar.button("Explain", use_container_width=True):
+if st.sidebar.button(
+    "Summarise my notes",
+    use_container_width=True
+):
+
+    try:
+        with st.spinner("Loading and summarising your notes..."):
+
+            # Load PDF and TXT documents
+            documents = load_all("data")
+
+            if not documents:
+                st.sidebar.warning(
+                    "No PDF or TXT files found in the data folder."
+                )
+
+            else:
+                # Divide document content into chunks
+                chunks = []
+
+                for doc in documents:
+
+                    text = doc.page_content.strip()
+
+                    if text:
+                        for start in range(0, len(text), 4000):
+                            chunks.append(
+                                text[start:start + 4000]
+                            )
+
+                if not chunks:
+                    st.warning(
+                        "No readable text found in your documents."
+                    )
+
+                else:
+                    # MAP: Summarise each chunk
+                    partial_summaries = summarise_chain.batch(
+                        [
+                            {"text": chunk}
+                            for chunk in chunks
+                        ]
+                    )
+
+                    # REDUCE: Combine partial summaries
+                    combined_text = "\n\n".join(
+                        partial_summaries
+                    )
+
+                    final_summary = summarise_chain.invoke(
+                        {"text": combined_text}
+                    )
+
+                    st.session_state.notes_summary = final_summary
+
+    except Exception as e:
+        st.error(
+            f"Document summarisation error: {e}"
+        )
+
+
+# --------------------------------
+# 6. EXPLAIN BUTTON
+# --------------------------------
+
+if st.sidebar.button(
+    "Explain",
+    use_container_width=True
+):
 
     if topic.strip():
 
@@ -77,14 +153,19 @@ if st.sidebar.button("Explain", use_container_width=True):
             st.error(f"Explanation error: {e}")
 
     else:
-        st.sidebar.warning("Please enter a topic first.")
+        st.sidebar.warning(
+            "Please enter a topic first."
+        )
 
 
 # --------------------------------
-# 6. FLASHCARDS BUTTON
+# 7. FLASHCARDS BUTTON
 # --------------------------------
 
-if st.sidebar.button("Flashcards", use_container_width=True):
+if st.sidebar.button(
+    "Flashcards",
+    use_container_width=True
+):
 
     if topic.strip():
 
@@ -100,31 +181,51 @@ if st.sidebar.button("Flashcards", use_container_width=True):
             st.error(f"Flashcard error: {e}")
 
     else:
-        st.sidebar.warning("Please enter a topic first.")
+        st.sidebar.warning(
+            "Please enter a topic first."
+        )
 
 
 # --------------------------------
-# 7. CLEAR CHAT BUTTON
+# 8. CLEAR CHAT BUTTON
 # --------------------------------
 
-if st.sidebar.button("Clear Chat", use_container_width=True):
+if st.sidebar.button(
+    "Clear Chat",
+    use_container_width=True
+):
 
     st.session_state.history = [SYSTEM_MESSAGE]
 
 
 # --------------------------------
-# 8. DISPLAY EXPLANATION
+# 9. DISPLAY NOTES SUMMARY
+# --------------------------------
+
+if st.session_state.notes_summary is not None:
+
+    st.subheader("📚 Summary of Your Notes")
+
+    st.write(
+        st.session_state.notes_summary
+    )
+
+
+# --------------------------------
+# 10. DISPLAY EXPLANATION
 # --------------------------------
 
 if st.session_state.explanation is not None:
 
     st.subheader("📖 Topic Explanation")
 
-    st.write(st.session_state.explanation)
+    st.write(
+        st.session_state.explanation
+    )
 
 
 # --------------------------------
-# 9. DISPLAY FLASHCARDS
+# 11. DISPLAY FLASHCARDS
 # --------------------------------
 
 if st.session_state.flashcards is not None:
@@ -147,7 +248,7 @@ if st.session_state.flashcards is not None:
 
 
 # --------------------------------
-# 10. DISPLAY CHAT HISTORY
+# 12. DISPLAY CHAT HISTORY
 # --------------------------------
 
 st.subheader("💬 Chat with StudyBuddy")
@@ -166,7 +267,7 @@ for message in st.session_state.history[1:]:
 
 
 # --------------------------------
-# 11. CHAT INPUT
+# 13. CHAT INPUT
 # --------------------------------
 
 prompt = st.chat_input(
@@ -194,4 +295,6 @@ if prompt:
 
     except Exception as e:
 
-        st.error(f"Chat error: {e}")
+        st.error(
+            f"Chat error: {e}"
+        )

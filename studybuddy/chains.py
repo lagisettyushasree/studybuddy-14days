@@ -2,6 +2,9 @@ from studybuddy.schemas import FlashcardSet, QuizSet
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.runnables import RunnableLambda
+from langchain_core.prompts import ChatPromptTemplate
+from langchain_core.output_parsers import StrOutputParser
+from studybuddy.llm import get_llm
 
 from studybuddy.llm import get_llm
 
@@ -82,3 +85,29 @@ def make_quiz(topic):
             raise ValueError("Invalid correct answer index.")
 
     return result
+
+# --------------------------------
+# DAY 8: DOCUMENT SUMMARISATION
+# --------------------------------
+
+summary_prompt = ChatPromptTemplate.from_template(
+    """
+    Summarise the following study material for a beginner.
+
+    Include:
+    1. Main ideas
+    2. Important concepts
+    3. Key points to remember
+
+    Use clear headings and bullet points.
+
+    Document content:
+    {text}
+    """
+)
+
+summarise_chain = (
+    summary_prompt
+    | get_llm()
+    | StrOutputParser()
+)

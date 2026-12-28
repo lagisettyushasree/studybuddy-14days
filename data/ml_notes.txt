@@ -1,0 +1,18 @@
+Machine Learning is a branch of Artificial Intelligence.
+
+It enables computers to learn patterns from data
+and make predictions without being explicitly programmed
+for every task.
+
+Supervised learning uses labelled training data.
+Examples include classification and regression.
+
+Unsupervised learning uses unlabelled data.
+Examples include clustering and dimensionality reduction.
+
+Reinforcement learning involves an agent learning
+through rewards and penalties.
+
+Common machine learning algorithms include
+Decision Trees, Random Forest, K-Nearest Neighbors,
+Linear Regression and Support Vector Machines.

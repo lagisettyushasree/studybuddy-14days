@@ -86,6 +86,4 @@ Successfully integrated chatbot memory, topic explanations and structured flashc
 
 StudyBuddy v0.1
 
-## 10. GitHub Repository
 
-https://github.com/lagisettyushasree/studybuddy-14days

@@ -1,0 +1,17 @@
+SQL stands for Structured Query Language.
+
+SQL is used to communicate with relational databases.
+It helps users retrieve, insert, update and delete data.
+
+A SELECT statement retrieves data from a table.
+The WHERE clause filters records based on conditions.
+The GROUP BY clause groups rows with similar values.
+The ORDER BY clause sorts the result.
+
+SQL joins combine data from multiple tables.
+
+INNER JOIN returns matching records from both tables.
+LEFT JOIN returns all records from the left table
+and matching records from the right table.
+RIGHT JOIN returns all records from the right table
+and matching records from the left table.
