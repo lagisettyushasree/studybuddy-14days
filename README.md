@@ -6,5 +6,13 @@ It will provide simple explanations, learning materials, coding examples, practi
 The goal is to make learning more interactive, understandable, and effective.
 Over 14 days, I will gradually develop StudyBuddy by learning AI concepts, collecting educational documents, and exploring how AI can support students in their studies.
 
+# 📚 StudyBuddy – AI-Powered Study Assistant
+
+
+StudyBuddy is an AI-powered study assistant built using Python,
+LangChain, Groq and Streamlit.
+
+It helps students understand topics, generate flashcards
+and interact with an AI chatbot.
 
 
