@@ -1,0 +1,161 @@
+{
+  "name": "StudyBuddy - Wikipedia AI Summary",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -288,
+        0
+      ],
+      "id": "40f539a9-cf8e-4b97-b302-3e70c67e783b",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "url": "https://en.wikipedia.org/api/rest_v1/page/summary/Transformer_(deep_learning_architecture)",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -48,
+        0
+      ],
+      "id": "514e4c40-520e-4238-9ffe-9fe4dee81931",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "38795342-b22f-47c1-9a6f-3a6107caaccb",
+              "name": "title",
+              "value": "={{ $json.title }}",
+              "type": "string"
+            },
+            {
+              "id": "e1135af1-e8a2-45e8-b7be-f1558c48aab9",
+              "name": "extract",
+              "value": "={{ $json.extract.slice(0, 800) }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        160,
+        0
+      ],
+      "id": "66b9ef58-ce3a-4761-846d-e395eef37a8d",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are StudyBuddy, an AI study assistant.\n\nRead the following article and generate exactly 3\nsimple and informative study bullet points.\n\nArticle Title:\n{{ $json.title }}\n\nArticle Content:\n{{ $json.extract }}\n\nInstructions:\n1. Use simple English.\n2. Include only important information.\n3. Make each point easy for students to understand.\n4. Do not add information outside the article.\n5. Return exactly 3 bullet points.",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "You are StudyBuddy, an AI study assistant. Use only the article information provided by the user. Explain important points in simple English. Return exactly 3 clear bullet points. Do not invent information."
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        368,
+        0
+      ],
+      "id": "5b9b4fe9-35f7-4a17-8b79-67e6087fa673",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-20b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        368,
+        176
+      ],
+      "id": "4e7af659-fecf-4384-8884-6e15216ba045",
+      "name": "Groq Chat Model1",
+      "credentials": {
+        "groqApi": {
+          "id": "quC0B4XCdQEfRXy2",
+          "name": "Groq account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "a77e62fc-9b61-43a7-841d-799833a7399e",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "3753c753e5cc1de6d273b93b93ed0ba83e53a9a94a71454e2a812f0ff550c9fb"
+  },
+  "nodeGroups": [],
+  "id": "PH9qfFDrtZtkpGif",
+  "tags": []
+}
